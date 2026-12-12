@@ -24,6 +24,30 @@
           "value": "这条猜想等价于 Fried 为 OEIS A248982 提出的闭式中，奇数项和偶数项的两个候选取值集合互不相交。"
         }
       },
+      "review": {
+        "boundary_cases": "The first allowed shift at n = 1 is four. Comparison indices zero, one and two give zero, one and one.",
+        "correspondence": {
+          "conclusion": "For every positive n and nonnegative m, the target asserts inequality between Nat.fib m and the shifted value.",
+          "correspondence": "The even candidate at index 2n becomes F(n+2) + 2nF(n+1) by the Fibonacci recurrence. The odd candidates cover all terms indexed from three onward, and the earlier terms are smaller than every shift.",
+          "definitions": "The manuscript specifies F₀ = 0, F₁ = 1 and the Fibonacci addition recurrence, which Mathlib implements as Nat.fib.",
+          "hypotheses": "Fried’s N starts at one by §1. Lean captures this convention by 1 ≤ n, and the comparison index m ranges over ℕ.",
+          "reviewer": "site-review-o0whxmu3AkKpoqA5NTMWBEkSm9PUQZiLPNgjHPUjIdw",
+          "scope": "The target covers the full disjointness conjecture. Identifying the actual greedy terms with the proposed parity formulas from index ten onward is a separate claim.",
+          "source_statement": "Fried’s §6 final paragraph conjectures that for every positive integer n, F(n + 2) + 2nF(n + 1) is never a Fibonacci number."
+        },
+        "dependencies": "The target imports Mathlib.Data.Nat.Fib.Basic and uses natural-number arithmetic. The proof citation is supplied separately in Solution.lean.",
+        "domains": "The shift index is any positive integer, implemented by a guard on ℕ. The comparison index and the recurrence index are nonnegative.",
+        "evidence": {
+          "audit_sha256": "134b0a750ee450459cd1d37b504d8c55a4fc9d24ae8527d148ee245c9b95d7da",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b2d5e7f13fdaf235bfede4c3fe960a17b20d0c07f3c9fe96d270173945d93062"
+        },
+        "nonvacuity": "The positivity guard admits n = 1 and every larger integer. The comparison domain contains m = 0 and every later index.",
+        "preparer": "site-publication-966208b4ad208bfb860bb172a649dad278bfb9ff",
+        "reviewer": "site-review-o0whxmu3AkKpoqA5NTMWBEkSm9PUQZiLPNgjHPUjIdw",
+        "source_sha256": "13322dcb4cc63c6ae1d018b72e0f9f5c55eb532d4a6cc18f59299133e6a8b16a",
+        "target_digest": "faabbb1030606dc76120d5923189014dc7e183e122988dbfa04c7eadfc7d2ed6"
+      },
       "source": {
         "authors": [
           "Sela Fried"
@@ -34,7 +58,7 @@
         "revision": "966208b4ad208bfb860bb172a649dad278bfb9ff",
         "sha256": "13322dcb4cc63c6ae1d018b72e0f9f5c55eb532d4a6cc18f59299133e6a8b16a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "faabbb1030606dc76120d5923189014dc7e183e122988dbfa04c7eadfc7d2ed6"
     }
   }

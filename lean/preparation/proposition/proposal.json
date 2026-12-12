@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The standard Fibonacci sequence is given by $F_0=0$, $F_1=1$, and $F_{k+2}=F_{k+1}+F_k$ for $k\\ge 0$.",
+      "id": "fibonacci-sequence",
+      "lean_fragment": "Nat.fib m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n$ is a positive integer.",
+      "id": "positive-shift-index",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the integer\n$$\nF_{n+2}+2nF_{n+1}\n$$",
+      "id": "shifted-expression",
+      "lean_fragment": "Nat.fib (n + 2) + 2 * n * Nat.fib (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $n\\ge 1$ and every integer $m\\ge 0$,\n$$\nF_m\\ne F_{n+2}+2nF_{n+1}.\n$$",
+      "id": "universal-fibonacci-inequality",
+      "lean_fragment": "∀ m : ℕ, Nat.fib m ≠ Nat.fib (n + 2) + 2 * n * Nat.fib (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-966208b4ad208bfb860bb172a649dad278bfb9ff",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the equivalent nonmembership statement as a universally quantified inequality between a Fibonacci term and the shifted value.",
+      "credit": "Sela Fried posed the conjecture in §6 of the 2025 article. The fixed TrureTuring declaration gives the complete formal proof.",
+      "motivation": "Fried’s proposed parity formulas for the greedy Fibonacci-average sequence A248982 motivate the question of whether the two candidate-value sets are disjoint.",
+      "statement": "Let $(F_k)_{k\\ge 0}$ be the Fibonacci sequence with $F_0=0$ and $F_1=1$. Prove that for every integer $n\\ge 1$, the integer\n$$\nF_{n+2}+2nF_{n+1}\n$$\nis not a Fibonacci number. In other words, for every integer $n\\ge 1$ and every integer $m\\ge 0$,\n$$\nF_m\\ne F_{n+2}+2nF_{n+1}.\n$$",
+      "title": "Fried’s Fibonacci Shift Conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 将两集合不交的等价表述写成全称不等式，逐一下标排除位移值等于斐波那契数。",
+      "credit": "Sela Fried 在 2025 年论文第 6 节提出该猜想，TrureTuring 的固定声明给出完整的形式化证明。",
+      "motivation": "Fried 为 OEIS A248982 的斐波那契平均贪心序列提出了分奇偶的闭式，并由此考察两类候选值是否相交。",
+      "statement": "设 $(F_k)_{k\\ge 0}$ 为斐波那契数列，初值为 $F_0=0$、$F_1=1$。证明对每个整数 $n\\ge 1$，\n$$\nF_{n+2}+2nF_{n+1}\n$$\n都不是斐波那契数。即对所有整数 $n\\ge 1$ 和 $m\\ge 0$，\n$$\nF_m\\ne F_{n+2}+2nF_{n+1}.\n$$",
+      "title": "Fried 的斐波那契移位猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101820-BCFC-fried-fibonacci-shift-non-fibonacci",
+  "review_scope": {
+    "boundary_cases": "The first allowed shift at n = 1 is four. Comparison indices zero, one and two give zero, one and one.",
+    "correspondence": {
+      "conclusion": "For every positive n and nonnegative m, the target asserts inequality between Nat.fib m and the shifted value.",
+      "correspondence": "The even candidate at index 2n becomes F(n+2) + 2nF(n+1) by the Fibonacci recurrence. The odd candidates cover all terms indexed from three onward, and the earlier terms are smaller than every shift.",
+      "definitions": "The manuscript specifies F₀ = 0, F₁ = 1 and the Fibonacci addition recurrence, which Mathlib implements as Nat.fib.",
+      "hypotheses": "Fried’s N starts at one by §1. Lean captures this convention by 1 ≤ n, and the comparison index m ranges over ℕ.",
+      "reviewer": "site-review-o0whxmu3AkKpoqA5NTMWBEkSm9PUQZiLPNgjHPUjIdw",
+      "scope": "The target covers the full disjointness conjecture. Identifying the actual greedy terms with the proposed parity formulas from index ten onward is a separate claim.",
+      "source_statement": "Fried’s §6 final paragraph conjectures that for every positive integer n, F(n + 2) + 2nF(n + 1) is never a Fibonacci number."
+    },
+    "dependencies": "The target imports Mathlib.Data.Nat.Fib.Basic and uses natural-number arithmetic. The proof citation is supplied separately in Solution.lean.",
+    "domains": "The shift index is any positive integer, implemented by a guard on ℕ. The comparison index and the recurrence index are nonnegative.",
+    "nonvacuity": "The positivity guard admits n = 1 and every larger integer. The comparison domain contains m = 0 and every later index.",
+    "preparer": "site-publication-966208b4ad208bfb860bb172a649dad278bfb9ff",
+    "reviewer": "site-review-o0whxmu3AkKpoqA5NTMWBEkSm9PUQZiLPNgjHPUjIdw",
+    "source_sha256": "13322dcb4cc63c6ae1d018b72e0f9f5c55eb532d4a6cc18f59299133e6a8b16a",
+    "target_digest": "faabbb1030606dc76120d5923189014dc7e183e122988dbfa04c7eadfc7d2ed6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sela Fried"
+    ],
+    "locator": "§6, p. 8 (PDF p. 8), final paragraph, from “Nevertheless, we were not able to show” through “We conjecture that this is so.” The positive indexing convention is in §1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Sela Fried posed the conjecture in §6. TrureTuring proves the full non-Fibonacci statement in D5.S3.Arith.FriedFibonacciShiftNonFibonacci.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "966208b4ad208bfb860bb172a649dad278bfb9ff",
+    "sha256": "13322dcb4cc63c6ae1d018b72e0f9f5c55eb532d4a6cc18f59299133e6a8b16a"
+  },
+  "source_digest": "13322dcb4cc63c6ae1d018b72e0f9f5c55eb532d4a6cc18f59299133e6a8b16a",
+  "sources": {
+    "README.md": {
+      "sha256": "13322dcb4cc63c6ae1d018b72e0f9f5c55eb532d4a6cc18f59299133e6a8b16a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Fib.Basic\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ m : ℕ, Nat.fib m ≠ Nat.fib (n + 2) + 2 * n * Nat.fib (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "faabbb1030606dc76120d5923189014dc7e183e122988dbfa04c7eadfc7d2ed6"
+  },
+  "target_id": "proposition"
+}

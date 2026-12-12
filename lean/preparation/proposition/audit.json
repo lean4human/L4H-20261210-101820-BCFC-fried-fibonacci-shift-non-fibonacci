@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial values cover zero and one. At k = 0 the recurrence yields F₂ = 1.",
+      "clause": "fibonacci-sequence",
+      "conclusion": "Each subscripted F in the manuscript represents Nat.fib applied to its subscript in Lean.",
+      "definitions": "The initial values and addition recurrence specify the standard sequence that Mathlib represents by Nat.fib.",
+      "dependencies": "Mathlib.Data.Nat.Fib.Basic provides Nat.fib with these initial values and recurrence.",
+      "hypotheses": "The sequence is defined on natural-number indices. Its definition imposes no additional hypotheses on the comparison.",
+      "nonvacuity": "The initial values and recurrence define a total sequence, including the entries at indices zero, one and two.",
+      "quantifiers": "The recurrence holds at each nonnegative index k. The initial equations fix the first two entries.",
+      "scope_and_credit": "Fried uses the standard Fibonacci sequence. The manuscript spells out its zero-based convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard includes n = 1 and excludes n = 0, where the shifted value would be F₂ = 1.",
+      "clause": "positive-shift-index",
+      "conclusion": "For every n passing the guard, the target requires the inequality at every Fibonacci index m.",
+      "definitions": "Fried’s N starts at one by §1, p. 2. Lean ℕ includes zero, and the guard implements Fried’s convention.",
+      "dependencies": "The guard is expressed using the ordinary order on natural numbers.",
+      "hypotheses": "The guard 1 ≤ n represents the full source restriction on the shift index.",
+      "nonvacuity": "The index range contains n = 1 and every larger natural number.",
+      "quantifiers": "The outer binder ranges over natural numbers n satisfying 1 ≤ n, giving exactly the positive integers.",
+      "scope_and_credit": "The shift uses every positive n in Fried’s §6 statement. The threshold ten belongs to his closed-form conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the subscripts are three and two, and F₃ + 2F₂ evaluates to four.",
+      "clause": "shifted-expression",
+      "conclusion": "The right-hand side of the target equals the shifted expression in Fried’s §6 display in words.",
+      "definitions": "The shift adds the term at n+2 to the product of 2, n and the term at n+1.",
+      "dependencies": "The Lean expression uses Nat.fib and natural-number arithmetic. Its parity-set interpretation uses the Fibonacci recurrence.",
+      "hypotheses": "For every positive n, both shifted subscripts are natural numbers. The shift index ranges over both parities.",
+      "nonvacuity": "The expression is defined throughout the allowed domain and yields four at its first index.",
+      "quantifiers": "Each positive n fixes one comparison value that is independent of the Fibonacci index m.",
+      "scope_and_credit": "Fried gives this sum as the equivalent form of the disjointness conjecture in the final paragraph of §6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices m = 0, 1 and 2 yield zero or one, and the shifted expression for n ≥ 1 is at least four.",
+      "clause": "universal-fibonacci-inequality",
+      "conclusion": "The positive target asserts Nat.fib m ≠ Nat.fib (n + 2) + 2 * n * Nat.fib (n + 1) for every allowed pair.",
+      "definitions": "Being a Fibonacci number means equaling a value of Nat.fib. The universal inequality expresses nonmembership in its range.",
+      "dependencies": "Mathlib supplies the sequence used on both sides. The recurrence and small Fibonacci values justify the equivalence with Fried’s two-set form.",
+      "hypotheses": "The inner binder uses m in ℕ and inherits the sole positivity guard on n from the outer binder.",
+      "nonvacuity": "The pair (n,m) = (1,0) is admissible and the inequality then compares zero with four.",
+      "quantifiers": "After fixing a positive n, the inner binder ranges over every nonnegative m without an upper bound.",
+      "scope_and_credit": "Sela Fried poses the conjecture in §6. The cited TrureTuring theorem proves this exact universal inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b2d5e7f13fdaf235bfede4c3fe960a17b20d0c07f3c9fe96d270173945d93062",
+  "repository": "lean4human/L4H-20261210-101820-BCFC-fried-fibonacci-shift-non-fibonacci",
+  "reviewer_operation": "site-review-o0whxmu3AkKpoqA5NTMWBEkSm9PUQZiLPNgjHPUjIdw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Fried’s §6 final paragraph states disjointness and explicitly gives the equivalent non-Fibonacci formulation. Section 1 specifies the positive indexing convention. Substituting 2n for the even candidate index and expanding F(n+3) by the recurrence gives F(n+2) + 2nF(n+1). An odd candidate indexed by 2s−1 gives F(s+2), covering all Fibonacci indices from three onward. The shift is at least four for positive n, so adding indices zero, one and two to the comparison range leaves disjointness equivalent to the universally quantified inequality. The frozen manuscript and Lean include the full index ranges, the Fibonacci sequence, the exact shift and the inequality. The separate even and odd closed-form branches identify actual greedy terms and have their own source coordinates.",
+  "source_digest": "13322dcb4cc63c6ae1d018b72e0f9f5c55eb532d4a6cc18f59299133e6a8b16a",
+  "target_id": "proposition"
+}
